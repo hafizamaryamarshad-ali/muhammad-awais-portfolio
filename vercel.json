@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "",
+  "installCommand": "",
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/web-development{/}?", "destination": "/services/#web", "permanent": true },
+    { "source": "/web-development/:path+", "destination": "/services/#web", "permanent": true },
+    { "source": "/ai-video-studio{/}?", "destination": "/videos/", "permanent": true },
+    { "source": "/ai-video-studio/:path+", "destination": "/videos/", "permanent": true },
+    { "source": "/experience{/}?", "destination": "/about/#experience", "permanent": true },
+    { "source": "/experience/:path+", "destination": "/about/#experience", "permanent": true },
+    { "source": "/projects{/}?", "destination": "/work/", "permanent": true },
+    { "source": "/projects/:path+", "destination": "/work/", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    }
+  ]
+}
