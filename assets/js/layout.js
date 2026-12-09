@@ -73,6 +73,16 @@
         '<p>© ' + new Date().getFullYear() + ' Muhammad Awais.</p><p>Designed and built by Awais.</p></div></div>' +
     '</footer>';
 
+  // Only one video with sound plays at a time: starting one pauses the others.
+  // Muted background loops (no controls) keep playing.
+  document.addEventListener('play', function (e) {
+    var cur = e.target;
+    if (!cur.controls) return;
+    document.querySelectorAll('video[controls]').forEach(function (v) {
+      if (v !== cur && !v.paused) v.pause();
+    });
+  }, true);
+
   document.addEventListener('DOMContentLoaded', function () {
     var slot = document.querySelector('[data-footer]');
     if (slot) slot.outerHTML = footer;
